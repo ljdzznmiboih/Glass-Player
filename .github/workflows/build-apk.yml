@@ -13,7 +13,7 @@ jobs:
 
       - name: Unzip Android project
         run: |
-          unzip -o "glass_player_android_widget (4).zip"
+          unzip -o "glass_player_android_widget (5).zip"
 
           printf "android.useAndroidX=true\nandroid.enableJetifier=true\n" > glass_player_android/gradle.properties
 
