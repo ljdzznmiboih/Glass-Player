@@ -1329,3 +1329,109 @@ body.theme-light .mini-player .icon-plain {
   border-radius: 50% !important;
   flex-shrink: 0;
 }
+
+/* ---- v9 Liquid Motion & Fluid Transitions ---- */
+:root {
+  --liquid-ease: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --smooth-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.view.active {
+  animation: liquidViewIn 0.36s var(--smooth-ease);
+}
+@keyframes liquidViewIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.modal-overlay {
+  animation: liquidSheetUp 0.42s var(--liquid-ease);
+}
+@keyframes liquidSheetUp {
+  from { opacity: 0; transform: translateY(34px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.output-drawer {
+  animation: liquidPopUp 0.34s var(--liquid-ease) !important;
+  transform-origin: center bottom;
+}
+@keyframes liquidPopUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.88); filter: blur(5px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.context-menu {
+  animation: liquidMenuIn 0.3s var(--liquid-ease) !important;
+  transform-origin: top right;
+}
+@keyframes liquidMenuIn {
+  from { opacity: 0; transform: scale(0.84) translateY(-10px); filter: blur(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+.glass-drawer {
+  animation: liquidDrawerIn 0.34s var(--liquid-ease) !important;
+}
+@keyframes liquidDrawerIn {
+  from { opacity: 0; transform: translateX(-28px) scale(0.95); filter: blur(6px); }
+  to   { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+}
+
+.sheet {
+  animation: liquidSheetUp 0.36s var(--liquid-ease);
+}
+
+.glass-circle,
+.glass-capsule-btn,
+.glass-capsule-pill,
+.output-pill-trigger,
+.filter-pill,
+.nav-item,
+.track-item {
+  transition: transform 0.24s var(--liquid-ease), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+.glass-circle:active,
+.glass-capsule-btn:active,
+.output-pill-trigger:active,
+.filter-pill:active,
+.nav-item:active {
+  transform: scale(0.91) !important;
+}
+.track-item:active {
+  transform: scale(0.98) !important;
+}
+.mini-player {
+  transition: transform 0.3s var(--liquid-ease), opacity 0.25s ease;
+}
+.mini-player:active {
+  transform: scale(0.97);
+}
+
+/* ---- v10 Fixed Top Bar (bulletproof across all browsers & WebViews) ---- */
+.top-bar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 100% !important;
+  max-width: 720px !important;
+  z-index: 35 !important;
+  padding: calc(env(safe-area-inset-top) + 12px) 14px 12px !important;
+  margin-bottom: 0 !important;
+  background: linear-gradient(to bottom, var(--bg-base) 68%, transparent 100%) !important;
+  pointer-events: auto !important;
+}
+.app-shell {
+  padding-top: calc(env(safe-area-inset-top) + 74px) !important;
+}
+.search-overlay {
+  position: fixed !important;
+  top: calc(env(safe-area-inset-top) + 66px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: calc(100% - 28px) !important;
+  max-width: 692px !important;
+  z-index: 34 !important;
+  margin: 0 !important;
+}
