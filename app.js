@@ -718,10 +718,35 @@
     renderPlaybackUI();
     showToast(`Repeat: ${state.repeat === 'off' ? 'Off' : state.repeat === 'all' ? 'All' : 'One'}`);
   }
+  function syncDeviceVolumeFromNative() {
+    if (window.AndroidBridge && typeof window.AndroidBridge.getDeviceVolume === 'function') {
+      try {
+        const v = Number(window.AndroidBridge.getDeviceVolume());
+        if (Number.isFinite(v)) {
+          state.volume = Math.max(0, Math.min(1, v));
+          $('npVolumeSlider').value = String(state.volume);
+          $('drawerVolumeSlider').value = String(state.volume);
+          $('drawerVolumeVal').textContent = `${Math.round(state.volume * 100)}%`;
+        }
+      } catch { /* ignore */ }
+    }
+  }
+
   function setVolume(val) {
     state.volume = Math.max(0, Math.min(1, val));
-    audio.volume = state.volume;
-    if (gainNode) gainNode.gain.value = state.volume;
+    if (window.AndroidBridge && typeof window.AndroidBridge.setDeviceVolume === 'function') {
+      try {
+        window.AndroidBridge.setDeviceVolume(state.volume);
+        audio.volume = 1.0;
+        if (gainNode) gainNode.gain.value = 1.0;
+      } catch {
+        audio.volume = state.volume;
+        if (gainNode) gainNode.gain.value = state.volume;
+      }
+    } else {
+      audio.volume = state.volume;
+      if (gainNode) gainNode.gain.value = state.volume;
+    }
     localStorage.setItem(KEYS.volume, String(state.volume));
     $('npVolumeSlider').value = String(state.volume);
     $('drawerVolumeSlider').value = String(state.volume);
@@ -1175,6 +1200,7 @@
       $('outputDrawer').classList.toggle('hidden', !open);
       $('btnToggleOutput').setAttribute('aria-expanded', String(open));
       if (open) refreshAudioOutputs();
+      syncDeviceVolumeFromNative();
     };
     $('btnToggleOutput').onclick = (e) => {
       e.stopPropagation();
