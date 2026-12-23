@@ -1330,84 +1330,6 @@ body.theme-light .mini-player .icon-plain {
   flex-shrink: 0;
 }
 
-/* ---- v9 Liquid Motion & Fluid Transitions ---- */
-:root {
-  --liquid-ease: cubic-bezier(0.22, 1.12, 0.36, 1);
-  --smooth-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.view.active {
-  animation: liquidViewIn 0.36s var(--smooth-ease);
-}
-@keyframes liquidViewIn {
-  from { opacity: 0; transform: translateY(10px) scale(0.985); filter: blur(4px); }
-  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-}
-
-.modal-overlay {
-  animation: liquidSheetUp 0.42s var(--liquid-ease);
-}
-@keyframes liquidSheetUp {
-  from { opacity: 0; transform: translateY(34px) scale(0.96); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.output-drawer {
-  animation: liquidPopUp 0.34s var(--liquid-ease) !important;
-  transform-origin: center bottom;
-}
-@keyframes liquidPopUp {
-  from { opacity: 0; transform: translateY(18px) scale(0.88); filter: blur(5px); }
-  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-}
-
-.context-menu {
-  animation: liquidMenuIn 0.3s var(--liquid-ease) !important;
-  transform-origin: top right;
-}
-@keyframes liquidMenuIn {
-  from { opacity: 0; transform: scale(0.84) translateY(-10px); filter: blur(6px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
-}
-
-.glass-drawer {
-  animation: liquidDrawerIn 0.34s var(--liquid-ease) !important;
-}
-@keyframes liquidDrawerIn {
-  from { opacity: 0; transform: translateX(-28px) scale(0.95); filter: blur(6px); }
-  to   { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
-}
-
-.sheet {
-  animation: liquidSheetUp 0.36s var(--liquid-ease);
-}
-
-.glass-circle,
-.glass-capsule-btn,
-.glass-capsule-pill,
-.output-pill-trigger,
-.filter-pill,
-.nav-item,
-.track-item {
-  transition: transform 0.24s var(--liquid-ease), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
-}
-.glass-circle:active,
-.glass-capsule-btn:active,
-.output-pill-trigger:active,
-.filter-pill:active,
-.nav-item:active {
-  transform: scale(0.91) !important;
-}
-.track-item:active {
-  transform: scale(0.98) !important;
-}
-.mini-player {
-  transition: transform 0.3s var(--liquid-ease), opacity 0.25s ease;
-}
-.mini-player:active {
-  transform: scale(0.97);
-}
-
 /* ---- v10 Fixed Top Bar (bulletproof across all browsers & WebViews) ---- */
 .top-bar {
   position: fixed !important;
@@ -1434,4 +1356,100 @@ body.theme-light .mini-player .icon-plain {
   max-width: 692px !important;
   z-index: 34 !important;
   margin: 0 !important;
+}
+
+/* ---- v11 Buttery 60fps GPU Liquid Motion (no blur keyframes!) ---- */
+:root {
+  --liquid-spring: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --liquid-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.view.active {
+  animation: gpuViewIn 0.28s var(--liquid-out);
+  will-change: transform, opacity;
+}
+@keyframes gpuViewIn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.985); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.modal-overlay {
+  animation: gpuSlideUp 0.34s var(--liquid-spring);
+  will-change: transform, opacity;
+}
+@keyframes gpuSlideUp {
+  from { opacity: 0; transform: translate3d(0, 36px, 0) scale(0.97); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.output-drawer {
+  animation: gpuPopUp 0.26s var(--liquid-spring) !important;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+@keyframes gpuPopUp {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.92); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.context-menu {
+  animation: gpuMenuIn 0.24s var(--liquid-spring) !important;
+  transform-origin: top right;
+  will-change: transform, opacity;
+}
+@keyframes gpuMenuIn {
+  from { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.9); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.glass-drawer {
+  animation: gpuDrawerIn 0.28s var(--liquid-out) !important;
+  will-change: transform, opacity;
+}
+@keyframes gpuDrawerIn {
+  from { opacity: 0; transform: translate3d(-28px, 0, 0) scale(0.97); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.sheet {
+  animation: gpuSlideUp 0.3s var(--liquid-spring);
+  will-change: transform, opacity;
+}
+
+.glass-circle,
+.glass-capsule-btn,
+.glass-capsule-pill,
+.output-pill-trigger,
+.filter-pill,
+.nav-item,
+.track-item,
+.mini-player {
+  transition: transform 0.18s var(--liquid-spring), background-color 0.18s ease, border-color 0.18s ease !important;
+  will-change: transform;
+}
+.glass-circle:active,
+.glass-capsule-btn:active,
+.output-pill-trigger:active,
+.filter-pill:active,
+.nav-item:active {
+  transform: scale(0.92) !important;
+}
+.track-item:active,
+.mini-player:active {
+  transform: scale(0.98) !important;
+}
+
+/* ---- v12 Stack: Track Name -> Like -> Play/Pause ---- */
+.np-meta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+.np-like-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
 }
